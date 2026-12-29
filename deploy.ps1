@@ -54,7 +54,7 @@ param(
     [switch]$SkipMainCommit,
     [switch]$IncludeReleaseBranch,
     [string]$CommitMessage = "chore: sync StitchStories source",
-    [string]$RemoteUrl = "git@github.com:yds-design/StitchStories.git",
+    [string]$RemoteUrl = "git@github-utilpod:yds-design/StitchStories.git",
     [string]$SshKeyPath = (Join-Path $env:USERPROFILE ".ssh\id_ed25519_utilpod"),
     [int]$MaxFileSizeMB = 5
 )
@@ -245,6 +245,7 @@ if (-not $DryRun) {
         throw "SSH key not found at $SshKeyPath. Pass -SshKeyPath or generate an ed25519 key."
     }
     ssh-add $SshKeyPath | Out-Null
+    $env:GIT_SSH_COMMAND = "ssh -i `"$($SshKeyPath -replace '\\', '/')`" -o IdentitiesOnly=yes"
 
     $isOnline = Test-GitHubReachable
     if (-not $isOnline) {
