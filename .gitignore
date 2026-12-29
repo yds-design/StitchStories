@@ -1,0 +1,43 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+*.log
+.env*.local
+.env
+.secrets.json
+config/.secrets.json
+config/app-settings.json
+
+# local user projects, uploaded media, personal assets, consent logs, and rendered videos
+/content/
+/SocialMedia/
+/renders/
+/tmp/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4v
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.ogg
+*.flac
+*.aup3
+.render-status.json
+.render-status.*.tmp
+.consent-log.json
+.pipeline-state.json
+.style-config.json
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
