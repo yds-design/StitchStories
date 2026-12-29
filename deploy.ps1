@@ -36,9 +36,14 @@
 # 6) INCLUDE ISOLATED `release` BRANCH SNAPSHOT (via %TEMP% git worktree):
 #    .\deploy.ps1 -IncludeReleaseBranch
 #
-# 7) CUSTOM SSH KEY OR REMOTE URL:
+# 7) START OR RESTART STITCHSTORIES LOCALLY AFTER BUILD:
+#    .\deploy.ps1 -StartServer             # starts `npm run start` on port 3000
+#    .\deploy.ps1 -RestartServer           # stops existing listener on port 3000, then starts
+#    .\deploy.ps1 -DryRun -StartServer     # build + run locally (no GitHub push)
+#
+# 8) CUSTOM SSH KEY OR REMOTE URL:
 #    .\deploy.ps1 -SshKeyPath "$env:USERPROFILE\.ssh\id_ed25519_utilpod" `
-#                 -RemoteUrl "git@github.com:yds-design/StitchStories.git"
+#                 -RemoteUrl "git@github-utilpod:yds-design/StitchStories.git"
 #
 # ------------------------------------------------------------------------------
 # FIRST-TIME SETUP NOTE:
@@ -53,6 +58,9 @@ param(
     [switch]$DryRun,
     [switch]$SkipMainCommit,
     [switch]$IncludeReleaseBranch,
+    [switch]$StartServer,
+    [switch]$RestartServer,
+    [int]$Port = 3000,
     [string]$CommitMessage = "chore: sync StitchStories source",
     [string]$RemoteUrl = "git@github-utilpod:yds-design/StitchStories.git",
     [string]$SshKeyPath = (Join-Path $env:USERPROFILE ".ssh\id_ed25519_utilpod"),
@@ -332,14 +340,51 @@ Assert-BuildArtifacts
 # ==============================================================================
 # Step 5: Dry-run security & size preview OR safe commit & push to `main`
 # ==============================================================================
+function Invoke-LiveServerAction {
+    $url = "http://localhost:$Port"
+    Write-Host ""
+    Write-Host "----------------------------------------------------------------------" -ForegroundColor DarkGray
+    if ($StartServer -or $RestartServer) {
+        $existingConns = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+        if ($existingConns) {
+            if ($RestartServer) {
+                $pids = $existingConns | Select-Object -ExpandProperty OwningProcess -Unique
+                foreach ($procId in $pids) {
+                    Write-Host "Stopping existing process on port $Port (PID $procId)..." -ForegroundColor Yellow
+                    Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
+                }
+                Start-Sleep -Seconds 1
+            } else {
+                Write-Host "StitchStories is already running at $url" -ForegroundColor Green
+                Write-Host "Hard-refresh your browser (Ctrl+Shift+R) to see the latest StitchStories build!" -ForegroundColor Cyan
+                Write-Host "(Tip: pass -RestartServer to stop and relaunch automatically.)" -ForegroundColor DarkGray
+                return
+            }
+        }
+        Write-Host "Starting StitchStories at $url ..." -ForegroundColor Cyan
+        Write-Host "Open $url and press Ctrl+Shift+R (hard refresh) to see StitchStories live!" -ForegroundColor Yellow
+        Write-Host "----------------------------------------------------------------------" -ForegroundColor DarkGray
+        $env:PORT = "$Port"
+        npm run start
+    } else {
+        Write-Host "To see StitchStories live:" -ForegroundColor Cyan
+        Write-Host "  1. Run:  npm run start  (or re-run with .\deploy.ps1 -StartServer / -RestartServer)" -ForegroundColor White
+        Write-Host "  2. Open: $url" -ForegroundColor White
+        Write-Host "  3. Press Ctrl+Shift+R (hard refresh) in your browser to clear cached assets!" -ForegroundColor Yellow
+        Write-Host "----------------------------------------------------------------------" -ForegroundColor DarkGray
+    }
+}
+
 if ($DryRun) {
     Invoke-GitRaw -GitArgs @("add", "-A", "-n") | Out-Null
     Write-Host "[DryRun] Verification complete! No commits or pushes were performed." -ForegroundColor Yellow
+    Invoke-LiveServerAction
     return
 }
 
 if (-not $isOnline -or -not $remoteRepoExists) {
     Write-Host "Local typecheck & build succeeded. Push skipped (offline or remote repo not created yet)." -ForegroundColor Yellow
+    Invoke-LiveServerAction
     return
 }
 
@@ -417,3 +462,4 @@ $tz = ((Get-TimeZone).StandardName -split ' ' | ForEach-Object { $_[0] }) -join 
 Write-Host ""
 Write-Host "Deployment Date: $((Get-Date -Format 'dd-MMM-yyyy, HH:mm tt').ToUpper()) $tz" -ForegroundColor Yellow
 Write-Host "Done! Working folder stayed safely on 'main'. Remote: $RemoteUrl" -ForegroundColor Green
+Invoke-LiveServerAction
