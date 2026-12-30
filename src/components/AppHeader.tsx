@@ -66,7 +66,7 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
           });
         }
       } catch {
-        // ignore banner fetch failures
+        // ignore
       }
     })();
     return () => {
@@ -82,29 +82,29 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d16]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-3">
+    <header className="sticky top-0 z-30 flex-none border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-2.5">
         {/* Consistent StitchStories Brand Title across every section */}
         <Link href="/" className="group flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 via-pink-600 to-amber-500 text-white shadow-lg shadow-rose-950/50 transition group-hover:scale-105">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 via-pink-600 to-amber-500 text-white shadow-md shadow-rose-500/20 transition group-hover:scale-105">
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-base font-extrabold tracking-tight text-white">
+              <span className="text-base font-extrabold tracking-tight text-slate-900">
                 StitchStories
               </span>
-              <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
+              <span className="rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
                 9:16 Studio
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">{sectionLabel}</p>
+            <p className="text-[11px] text-slate-500">{sectionLabel}</p>
           </div>
         </Link>
 
         {/* Guided 3-step workflow stepper + How to Use */}
         <div className="flex flex-wrap items-center gap-2">
-          <nav className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-800 bg-slate-950/85 p-1">
+          <nav className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
             {WORKFLOW_STEPS.map(({ step, href, label, icon: Icon }, idx) => {
               const active = pathname === href;
               const completed = activeStepIdx >= 0 && activeStepIdx > idx;
@@ -112,21 +112,21 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
                 <React.Fragment key={href}>
                   <Link
                     href={href}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                       active
-                        ? "bg-gradient-to-r from-rose-700 to-rose-600 text-white shadow"
+                        ? "bg-rose-600 text-white shadow-sm"
                         : completed
-                        ? "text-emerald-300 hover:bg-slate-800"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "text-emerald-700 hover:bg-white"
+                        : "text-slate-600 hover:bg-white hover:text-slate-900"
                     }`}
                   >
                     <span
                       className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold ${
                         active
-                          ? "bg-white/20 text-white"
+                          ? "bg-white/25 text-white"
                           : completed
-                          ? "bg-emerald-500/20 text-emerald-300"
-                          : "bg-slate-800 text-slate-400"
+                          ? "bg-emerald-100 text-emerald-700"
+                          : "bg-slate-200 text-slate-600"
                       }`}
                     >
                       {step}
@@ -135,7 +135,7 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
                     <span className="hidden sm:inline">{label}</span>
                   </Link>
                   {idx < WORKFLOW_STEPS.length - 1 ? (
-                    <ChevronRight className="h-3 w-3 text-slate-600" />
+                    <ChevronRight className="h-3 w-3 text-slate-400" />
                   ) : null}
                 </React.Fragment>
               );
@@ -146,8 +146,8 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
             href="/guide"
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
               pathname === "/guide"
-                ? "border-amber-400 bg-amber-500/20 text-amber-200"
-                : "border-slate-700 bg-slate-900 text-slate-200 hover:border-amber-500/50 hover:text-amber-200"
+                ? "border-amber-400 bg-amber-50 text-amber-800"
+                : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800"
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" />
@@ -158,15 +158,15 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
 
       {/* Noticeable 15–30 Day Style Refresh Announcement Banner */}
       {refreshBanner ? (
-        <div className="border-t border-teal-500/35 bg-gradient-to-r from-teal-950/90 via-slate-900/95 to-indigo-950/80 px-5 py-2">
+        <div className="border-t border-teal-200 bg-gradient-to-r from-teal-50 via-white to-indigo-50 px-5 py-2">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex flex-wrap items-center gap-2.5 text-slate-100">
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-300">
+            <div className="flex flex-wrap items-center gap-2.5 text-slate-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-800">
                 <Palette className="h-3 w-3" />
                 Style Refreshed
               </span>
               <span>
-                Active pack: <strong className="text-amber-300">{refreshBanner.pack.name}</strong>
+                Active pack: <strong className="text-slate-900">{refreshBanner.pack.name}</strong>
               </span>
               <span className="flex items-center gap-1">
                 {[
@@ -177,15 +177,15 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
                 ].map((hex) => (
                   <span
                     key={hex}
-                    className="h-3.5 w-3.5 rounded-full border border-white/25"
+                    className="h-3.5 w-3.5 rounded-full border border-slate-300 shadow-xs"
                     style={{ backgroundColor: hex }}
                     title={hex}
                   />
                 ))}
               </span>
-              <span className="text-slate-400">
+              <span className="text-slate-500">
                 Every {refreshBanner.intervalDays}d · Next refresh in{" "}
-                <strong className="text-slate-200">{refreshBanner.daysLeft}d</strong> (
+                <strong className="text-slate-800">{refreshBanner.daysLeft}d</strong> (
                 {new Date(refreshBanner.nextRefreshAt).toLocaleDateString()})
               </span>
             </div>
@@ -194,14 +194,14 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
               {pathname !== "/" ? (
                 <Link
                   href="/"
-                  className="rounded-md bg-teal-600/80 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-teal-500"
+                  className="rounded-md bg-teal-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-teal-700"
                 >
                   Preview in Studio
                 </Link>
               ) : (
                 <Link
                   href="/settings"
-                  className="rounded-md border border-teal-500/40 px-2.5 py-1 text-[11px] font-semibold text-teal-200 hover:bg-teal-900/50"
+                  className="rounded-md border border-teal-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-teal-700 hover:bg-teal-50"
                 >
                   Manage Library
                 </Link>
@@ -209,7 +209,7 @@ export function AppHeader({ sectionLabel, children }: AppHeaderProps) {
               <button
                 type="button"
                 onClick={dismissBanner}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900/70 px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               >
                 <X className="h-3 w-3" />
                 Got it

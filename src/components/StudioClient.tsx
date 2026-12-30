@@ -1036,7 +1036,7 @@ export function StudioClient() {
   }, [manifest]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#090d16] text-slate-100 lg:h-screen lg:overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 lg:h-screen lg:overflow-hidden">
       {/* Shared hidden input for per-scene video / voice upload or replacement */}
       <input
         ref={sceneMediaInputRef}
@@ -1048,32 +1048,32 @@ export function StudioClient() {
       <AppHeader sectionLabel="Step 3 · Arrange Sequence, Style, Live Preview & Render">
         {/* Persistent Render Progress Bar tucked directly inside header */}
         {isRenderActive ? (
-          <div className="border-t border-rose-500/30 bg-gradient-to-r from-rose-950/90 via-slate-900/95 to-amber-950/70 px-5 py-2.5">
+          <div className="border-t border-rose-200 bg-gradient-to-r from-rose-50 via-white to-amber-50 px-5 py-2.5">
             <div className="mx-auto max-w-[1440px]">
               <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2 font-medium text-white">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
+                <div className="flex items-center gap-2 font-medium text-slate-900">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-rose-600" />
                   <span>
                     Rendering <strong>out/{folder}/final_video.mp4</strong> —{" "}
-                    <span className="text-amber-200">
+                    <span className="text-amber-700">
                       {renderStatus?.stage || "In progress…"}
                     </span>
                   </span>
                 </div>
-                <div className="flex items-center gap-3 font-mono text-slate-200">
+                <div className="flex items-center gap-3 font-mono text-slate-700">
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3 w-3 text-slate-400" />
+                    <Clock className="h-3 w-3 text-slate-500" />
                     {formatClock(elapsedSec)}
                     {etaSec !== null ? ` · ETA ${formatClock(etaSec)}` : ""}
                   </span>
-                  <span className="rounded bg-rose-600/80 px-2 py-0.5 font-bold text-white">
+                  <span className="rounded bg-rose-600 px-2 py-0.5 font-bold text-white">
                     {progressPct}%
                   </span>
                 </div>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                 <div
-                  className="progress-bar-animated h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-teal-400 transition-all duration-500"
+                  className="progress-bar-animated h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-500 to-teal-500 transition-all duration-500"
                   style={{ width: `${Math.max(3, progressPct)}%` }}
                 />
               </div>
@@ -1085,13 +1085,22 @@ export function StudioClient() {
       <main className="mx-auto grid w-full max-w-[1440px] gap-5 px-5 py-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_390px] lg:overflow-hidden">
         {/* Left Studio Desk (independently scrollable on desktop) */}
         <div className="min-w-0 space-y-4 lg:h-full lg:overflow-y-auto lg:pr-2 lg:pb-6">
-          {/* Compact Project Toolbar */}
-          <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-3">
+          {/* Compact Top Workflow & Project Toolbar */}
+          <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/create"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                title="Back to Step 2 · Script & Assets"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Step 2
+              </Link>
+
               <select
                 value={folder}
                 onChange={(e) => setFolder(e.target.value)}
-                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm font-medium text-white outline-none focus:border-rose-500"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-rose-500"
               >
                 {folders.length === 0 ? (
                   <option value={DEFAULT_FOLDER}>{DEFAULT_FOLDER}</option>
@@ -1106,7 +1115,7 @@ export function StudioClient() {
               <button
                 type="button"
                 onClick={() => setNewFolderOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
               >
                 <FolderPlus className="h-3.5 w-3.5" />
                 New
@@ -1117,7 +1126,7 @@ export function StudioClient() {
               {manifest?.activePack ? (
                 <Link
                   href="/settings"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-950/60 px-2.5 py-1 text-[11px] text-teal-200 hover:bg-teal-900/60"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-[11px] text-teal-800 hover:bg-teal-100"
                   title="Manage 15–30 day Style Refresh Library in Setup & Design"
                 >
                   <span className="flex items-center gap-0.5">
@@ -1128,14 +1137,14 @@ export function StudioClient() {
                     ].map((hex, i) => (
                       <span
                         key={`${hex}-${i}`}
-                        className="h-2.5 w-2.5 rounded-full border border-white/25"
+                        className="h-2.5 w-2.5 rounded-full border border-slate-300"
                         style={{ backgroundColor: hex }}
                       />
                     ))}
                   </span>
-                  <span className="font-medium">{manifest.activePack.name}</span>
+                  <span className="font-semibold">{manifest.activePack.name}</span>
                   {styleLibMeta && !useDesignMdPalette ? (
-                    <span className="text-[10px] text-teal-300/80">
+                    <span className="text-[10px] text-teal-700">
                       · {styleLibMeta.daysLeft}d left
                     </span>
                   ) : null}
@@ -1143,10 +1152,10 @@ export function StudioClient() {
               ) : null}
               {budget ? (
                 <span
-                  className={`rounded-full px-2.5 py-1 text-[11px] ${
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
                     budget.overBudget
-                      ? "bg-red-950/80 text-red-200"
-                      : "bg-slate-800 text-slate-300"
+                      ? "border border-red-200 bg-red-50 text-red-700"
+                      : "border border-slate-200 bg-slate-100 text-slate-700"
                   }`}
                 >
                   {budget.currentScenes}/{budget.maxScenesAllowed} scenes · ~
@@ -1158,25 +1167,25 @@ export function StudioClient() {
             {newFolderOpen ? (
               <form
                 onSubmit={handleCreateFolder}
-                className="flex w-full items-center gap-2 border-t border-slate-800 pt-2.5"
+                className="flex w-full items-center gap-2 border-t border-slate-200 pt-2.5"
               >
                 <input
                   type="text"
                   placeholder="e.g. Jaipur, Delhi, ChanakyaEp1"
                   value={newFolderName}
                   onChange={(e) => setNewFolderName(e.target.value)}
-                  className="w-60 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white"
+                  className="w-60 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-rose-500"
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white"
+                  className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
                 >
                   Create
                 </button>
                 <button
                   type="button"
                   onClick={() => setNewFolderOpen(false)}
-                  className="text-xs text-slate-400 hover:text-white"
+                  className="text-xs text-slate-500 hover:text-slate-900"
                 >
                   Cancel
                 </button>
@@ -1184,9 +1193,43 @@ export function StudioClient() {
             ) : null}
           </section>
 
+          {/* Top-Visible Error & Status Notices (above the fold, no scrolling needed!) */}
+          {error ? (
+            <div className="flex items-start justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800 shadow-xs">
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setError(null)}
+                className="rounded p-0.5 text-red-500 hover:bg-red-100 hover:text-red-800"
+                title="Dismiss error"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : null}
+          {seqNotice ? (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800 shadow-xs">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>{seqNotice}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSeqNotice(null)}
+                className="rounded p-0.5 text-emerald-600 hover:bg-emerald-100"
+                title="Dismiss notice"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : null}
+
           {/* Compact Tabbed Controls Desk */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/60">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-2.5">
+          <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5">
               <div className="flex items-center gap-1">
                 {(
                   [
@@ -1201,8 +1244,8 @@ export function StudioClient() {
                     onClick={() => setDeskTab(id)}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                       deskTab === id
-                        ? "bg-slate-800 text-amber-300"
-                        : "text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
+                        ? "bg-slate-900 text-white shadow-xs"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -1213,7 +1256,7 @@ export function StudioClient() {
               <button
                 type="button"
                 onClick={handleShuffleAll}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-950/40 px-2.5 py-1 text-[11px] font-semibold text-amber-200 hover:bg-amber-900/50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"
               >
                 <Shuffle className="h-3 w-3" />
                 Shuffle Auto Mix (#{styleSeed})
@@ -1227,13 +1270,13 @@ export function StudioClient() {
                   {stylePacks.length > 0 ? (
                     <div>
                       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
-                          <Palette className="h-3.5 w-3.5 text-teal-300" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                          <Palette className="h-3.5 w-3.5 text-teal-600" />
                           Canva-Inspired Style Pack
                         </span>
                         <Link
                           href="/settings"
-                          className="text-[11px] text-teal-300 hover:text-teal-200 hover:underline"
+                          className="text-[11px] font-medium text-teal-700 hover:text-teal-800 hover:underline"
                         >
                           Manage 15–30d Refresh Library →
                         </Link>
@@ -1254,8 +1297,8 @@ export function StudioClient() {
                               }}
                               className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition ${
                                 isSelected
-                                  ? "border-teal-400 bg-teal-950/35 ring-1 ring-teal-400/50"
-                                  : "border-slate-800 bg-slate-950/65 hover:border-slate-600"
+                                  ? "border-teal-500 bg-teal-50 ring-1 ring-teal-500/40"
+                                  : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white"
                               }`}
                             >
                               <div className="flex shrink-0 items-center gap-0.5">
@@ -1266,17 +1309,17 @@ export function StudioClient() {
                                 ].map((hex) => (
                                   <span
                                     key={hex}
-                                    className="h-3 w-3 rounded-full border border-white/20"
+                                    className="h-3 w-3 rounded-full border border-slate-300"
                                     style={{ backgroundColor: hex }}
                                   />
                                 ))}
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="truncate text-[11px] font-semibold text-white">
+                                <div className="truncate text-[11px] font-semibold text-slate-900">
                                   {pack.name}
                                 </div>
                                 {isLibraryDefault ? (
-                                  <div className="text-[9px] font-medium text-teal-300">
+                                  <div className="text-[9px] font-semibold text-teal-700">
                                     Auto-active ({styleLibMeta?.daysLeft ?? 0}d left)
                                   </div>
                                 ) : null}
@@ -1298,12 +1341,12 @@ export function StudioClient() {
                           onClick={() => setCaptionStyle(opt.value)}
                           className={`rounded-xl border p-2.5 text-left transition ${
                             selected
-                              ? "border-amber-400 bg-slate-800/90 ring-1 ring-amber-400/50"
-                              : "border-slate-800 bg-slate-950/70 hover:border-slate-600"
+                              ? "border-amber-500 bg-amber-50 ring-1 ring-amber-500/40"
+                              : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white"
                           }`}
                         >
                           <div
-                            className="mb-1.5 rounded-md px-1.5 py-1 text-center text-[10px] font-bold"
+                            className="mb-1.5 rounded-md px-1.5 py-1 text-center text-[10px] font-bold shadow-xs"
                             style={{
                               backgroundColor: opt.bg,
                               color: opt.accent,
@@ -1313,7 +1356,7 @@ export function StudioClient() {
                           >
                             {opt.sampleText}
                           </div>
-                          <div className="text-[11px] font-semibold text-white">
+                          <div className="text-[11px] font-semibold text-slate-900">
                             {opt.label}
                           </div>
                         </button>
@@ -1322,12 +1365,12 @@ export function StudioClient() {
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <label className="text-xs text-slate-400">
+                    <label className="text-xs font-medium text-slate-700">
                       Animated Title Card
                       <select
                         value={titleStyle}
                         onChange={(e) => setTitleStyle(e.target.value as TitleStylePreset)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                       >
                         {TITLE_STYLE_OPTIONS.map((o) => (
                           <option key={o.value} value={o.value}>
@@ -1336,12 +1379,12 @@ export function StudioClient() {
                         ))}
                       </select>
                     </label>
-                    <label className="text-xs text-slate-400">
+                    <label className="text-xs font-medium text-slate-700">
                       Motion Entry / Exit
                       <select
                         value={motionStyle}
                         onChange={(e) => setMotionStyle(e.target.value as MotionStylePreset)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                       >
                         {MOTION_STYLE_OPTIONS.map((m) => (
                           <option key={m.value} value={m.value}>
@@ -1350,14 +1393,14 @@ export function StudioClient() {
                         ))}
                       </select>
                     </label>
-                    <label className="text-xs text-slate-400">
+                    <label className="text-xs font-medium text-slate-700">
                       Bottom Caption Column
                       <select
                         value={captionColumn}
                         onChange={(e) =>
                           setCaptionColumn(e.target.value as CaptionSourceColumn)
                         }
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                       >
                         <option value="auto">Auto Mix (Hinglish ↔ Hindi)</option>
                         <option value="captions">captions (Hinglish)</option>
@@ -1368,14 +1411,14 @@ export function StudioClient() {
                   </div>
 
                   {/* Font size controls 60%–250% */}
-                  <div className="grid gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3 sm:grid-cols-2">
+                  <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2">
                     <div>
-                      <div className="mb-1 flex items-center justify-between text-xs text-slate-300">
-                        <span className="inline-flex items-center gap-1">
-                          <Type className="h-3.5 w-3.5 text-amber-300" />
+                      <div className="mb-1 flex items-center justify-between text-xs text-slate-700">
+                        <span className="inline-flex items-center gap-1 font-medium">
+                          <Type className="h-3.5 w-3.5 text-amber-600" />
                           Title Font Size (60%–250%)
                         </span>
-                        <span className="font-mono text-amber-300">
+                        <span className="font-mono font-semibold text-amber-700">
                           {Math.round(titleFontScale * 100)}%
                         </span>
                       </div>
@@ -1383,7 +1426,7 @@ export function StudioClient() {
                         <button
                           type="button"
                           onClick={() => setTitleFontScale((v) => clampScale(v - 0.1))}
-                          className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                          className="rounded border border-slate-300 bg-white px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-100"
                         >
                           −
                         </button>
@@ -1396,12 +1439,12 @@ export function StudioClient() {
                           onChange={(e) =>
                             setTitleFontScale(Number.parseFloat(e.target.value))
                           }
-                          className="w-full accent-amber-400"
+                          className="w-full accent-amber-500"
                         />
                         <button
                           type="button"
                           onClick={() => setTitleFontScale((v) => clampScale(v + 0.1))}
-                          className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                          className="rounded border border-slate-300 bg-white px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-100"
                         >
                           +
                         </button>
@@ -1409,12 +1452,12 @@ export function StudioClient() {
                     </div>
 
                     <div>
-                      <div className="mb-1 flex items-center justify-between text-xs text-slate-300">
-                        <span className="inline-flex items-center gap-1">
-                          <Type className="h-3.5 w-3.5 text-teal-300" />
+                      <div className="mb-1 flex items-center justify-between text-xs text-slate-700">
+                        <span className="inline-flex items-center gap-1 font-medium">
+                          <Type className="h-3.5 w-3.5 text-teal-600" />
                           Street Caption Size (60%–250%)
                         </span>
-                        <span className="font-mono text-teal-300">
+                        <span className="font-mono font-semibold text-teal-700">
                           {Math.round(captionFontScale * 100)}%
                         </span>
                       </div>
@@ -1422,7 +1465,7 @@ export function StudioClient() {
                         <button
                           type="button"
                           onClick={() => setCaptionFontScale((v) => clampScale(v - 0.1))}
-                          className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                          className="rounded border border-slate-300 bg-white px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-100"
                         >
                           −
                         </button>
@@ -1435,12 +1478,12 @@ export function StudioClient() {
                           onChange={(e) =>
                             setCaptionFontScale(Number.parseFloat(e.target.value))
                           }
-                          className="w-full accent-teal-400"
+                          className="w-full accent-teal-600"
                         />
                         <button
                           type="button"
                           onClick={() => setCaptionFontScale((v) => clampScale(v + 0.1))}
-                          className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                          className="rounded border border-slate-300 bg-white px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-100"
                         >
                           +
                         </button>
@@ -1457,14 +1500,14 @@ export function StudioClient() {
                       onChanged={(d) => setHasDesignMdPalette(Boolean(d?.palette))}
                     />
                     {hasDesignMdPalette ? (
-                      <label className="flex items-center gap-2 text-xs text-amber-200">
+                      <label className="flex items-center gap-2 text-xs font-medium text-amber-800">
                         <input
                           type="checkbox"
                           checked={useDesignMdPalette}
                           onChange={(e) => setUseDesignMdPalette(e.target.checked)}
-                          className="accent-amber-400"
+                          className="accent-amber-600"
                         />
-                        Apply extracted <code>design.md</code> palette to captions &amp; titles
+                        Apply extracted <code className="rounded bg-amber-100 px-1">design.md</code> palette to captions &amp; titles
                       </label>
                     ) : null}
                   </div>
@@ -1473,36 +1516,36 @@ export function StudioClient() {
 
               {deskTab === "audio" ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <label className="text-xs text-slate-400">
+                  <label className="text-xs font-medium text-slate-700">
                     Clip Original Audio
                     <select
                       value={clipAudioMode}
                       onChange={(e) => setClipAudioMode(e.target.value as ClipAudioMode)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       <option value="mute">Mute (voiceover only)</option>
                       <option value="duck">Duck under voiceover (18%)</option>
                       <option value="keep">Keep full clip audio</option>
                     </select>
                   </label>
-                  <label className="text-xs text-slate-400">
+                  <label className="text-xs font-medium text-slate-700">
                     Quality / Output Size (CRF)
                     <select
                       value={qualityPreset}
                       onChange={(e) => setQualityPreset(e.target.value as QualityPreset)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       <option value="compact">Compact (CRF 28 · smallest)</option>
                       <option value="balanced">Balanced (CRF 22 · recommended)</option>
                       <option value="high">High (CRF 18 · largest)</option>
                     </select>
                   </label>
-                  <label className="text-xs text-slate-400">
+                  <label className="text-xs font-medium text-slate-700">
                     Regen Voice (Free edge-tts)
                     <select
                       value={defaultVoiceId}
                       onChange={(e) => setDefaultVoiceId(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       {FREE_VOICE_OPTIONS.map((v) => (
                         <option key={v.id} value={v.id}>
@@ -1512,9 +1555,9 @@ export function StudioClient() {
                     </select>
                   </label>
                   <div>
-                    <div className="mb-1 flex justify-between text-xs text-slate-400">
-                      <span>Slow-Mo Factor</span>
-                      <span className="font-mono text-amber-300">{slowMo.toFixed(2)}×</span>
+                    <div className="mb-1 flex justify-between text-xs text-slate-700">
+                      <span className="font-medium">Slow-Mo Factor</span>
+                      <span className="font-mono font-semibold text-amber-700">{slowMo.toFixed(2)}×</span>
                     </div>
                     <input
                       type="range"
@@ -1523,16 +1566,16 @@ export function StudioClient() {
                       step="0.05"
                       value={slowMo}
                       onChange={(e) => setSlowMo(Number.parseFloat(e.target.value))}
-                      className="w-full accent-rose-500"
+                      className="w-full accent-rose-600"
                     />
                   </div>
                   <div>
-                    <div className="mb-1 flex justify-between text-xs text-slate-400">
-                      <span className="inline-flex items-center gap-1">
+                    <div className="mb-1 flex justify-between text-xs text-slate-700">
+                      <span className="inline-flex items-center gap-1 font-medium">
                         <Music className="h-3.5 w-3.5" />
                         Music Volume
                       </span>
-                      <span className="font-mono text-teal-300">
+                      <span className="font-mono font-semibold text-teal-700">
                         {Math.round(musicVolume * 100)}%
                       </span>
                     </div>
@@ -1543,7 +1586,7 @@ export function StudioClient() {
                       step="0.01"
                       value={musicVolume}
                       onChange={(e) => setMusicVolume(Number.parseFloat(e.target.value))}
-                      className="w-full accent-teal-400"
+                      className="w-full accent-teal-600"
                     />
                   </div>
                 </div>
@@ -1563,12 +1606,12 @@ export function StudioClient() {
                   }}
                   className={`rounded-xl border-2 border-dashed p-5 text-center transition ${
                     isDragging
-                      ? "border-rose-500 bg-rose-950/20"
-                      : "border-slate-700 bg-slate-950/60"
+                      ? "border-rose-500 bg-rose-50"
+                      : "border-slate-300 bg-slate-50"
                   }`}
                 >
-                  <p className="text-xs text-slate-300">
-                    Drag &amp; drop into <code className="text-amber-300">content/{folder}/</code>:
+                  <p className="text-xs text-slate-700">
+                    Drag &amp; drop into <code className="rounded bg-white px-1 font-semibold text-amber-700">content/{folder}/</code>:
                     <code> clip01.mp4</code>, <code>voice01.mp3</code>, <code>music.mp3</code>,{" "}
                     <code>captions.csv</code>, or <code>design.md</code>
                   </p>
@@ -1586,7 +1629,7 @@ export function StudioClient() {
                     type="button"
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="mt-3 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-white"
+                    className="mt-3 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                   >
                     {uploading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1596,37 +1639,23 @@ export function StudioClient() {
                     {uploading ? "Uploading…" : "Select Files"}
                   </button>
                   {uploadNotice ? (
-                    <p className="mt-2 text-xs text-emerald-300">{uploadNotice}</p>
+                    <p className="mt-2 text-xs font-medium text-emerald-700">{uploadNotice}</p>
                   ) : null}
                 </div>
               ) : null}
             </div>
           </section>
 
-          {/* Status Notices */}
-          {error ? (
-            <div className="flex items-start gap-2 rounded-xl border border-red-800/70 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-              <span>{error}</span>
-            </div>
-          ) : null}
-          {seqNotice ? (
-            <div className="flex items-center gap-2 rounded-xl border border-emerald-800/60 bg-emerald-950/40 px-4 py-2.5 text-xs text-emerald-200">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-              <span>{seqNotice}</span>
-            </div>
-          ) : null}
-
           {/* Interactive Sequence Manager */}
-          <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
               <div>
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="text-sm font-semibold text-slate-900">
                   Sequence Manager ({activeIncludeScenes.length} / {displayOrderedRows.length} selected)
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   Total active duration:{" "}
-                  <strong className="text-white">
+                  <strong className="text-slate-900">
                     {manifest && manifest.scenes.length > 0
                       ? formatDuration(manifest.totalDurationSec)
                       : "0.0s"}
@@ -1638,7 +1667,7 @@ export function StudioClient() {
                 <button
                   type="button"
                   onClick={() => setDeselectedScenes([])}
-                  className="rounded-md border border-slate-700 px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-800"
+                  className="rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
                 >
                   Select All
                 </button>
@@ -1647,14 +1676,14 @@ export function StudioClient() {
                   onClick={() =>
                     setDeselectedScenes(displayOrderedRows.map((r) => r.scene))
                   }
-                  className="rounded-md border border-slate-700 px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-800"
+                  className="rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
                 >
                   Deselect All
                 </button>
               </div>
             </div>
 
-            <div className="divide-y divide-slate-800/80">
+            <div className="divide-y divide-slate-200">
               {displayOrderedRows.map((row, idx) => {
                 const pad = String(row.scene).padStart(2, "0");
                 const sm = sceneByNumber.get(row.scene);
@@ -1664,7 +1693,7 @@ export function StudioClient() {
                   <div
                     key={row.scene}
                     className={`flex flex-col gap-2 px-4 py-3 transition ${
-                      row.selected ? "bg-transparent hover:bg-slate-800/30" : "bg-slate-950/50 opacity-50"
+                      row.selected ? "bg-white hover:bg-slate-50" : "bg-slate-50 opacity-60"
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -1673,26 +1702,26 @@ export function StudioClient() {
                           type="checkbox"
                           checked={row.selected}
                           onChange={() => handleToggleScene(row.scene)}
-                          className="mt-1 h-4 w-4 accent-rose-500"
+                          className="mt-1 h-4 w-4 accent-rose-600"
                           title={row.selected ? "Deselect scene" : "Include scene"}
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs text-slate-400">
+                            <span className="font-mono text-xs text-slate-500">
                               #{String(idx + 1).padStart(2, "0")} (clip{pad})
                             </span>
-                            <span className="font-semibold text-sm text-white">
+                            <span className="text-sm font-semibold text-slate-900">
                               {row.title}
                             </span>
                             {row.clipFile ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-950/80 px-2 py-0.5 text-[10px] text-emerald-300">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-800">
                                 <Video className="h-2.5 w-2.5" />
                                 {row.clipFile}
                                 <button
                                   type="button"
                                   disabled={sceneMediaLoading[`${row.scene}-video`]}
                                   onClick={() => triggerSceneMediaUpload(row.scene, "video")}
-                                  className="ml-0.5 rounded px-1 text-[9px] font-semibold text-amber-300 hover:bg-emerald-900"
+                                  className="ml-0.5 rounded px-1 text-[9px] font-semibold text-amber-700 hover:bg-emerald-100"
                                   title={`Replace clip for Scene ${pad}`}
                                 >
                                   replace
@@ -1701,7 +1730,7 @@ export function StudioClient() {
                                   type="button"
                                   disabled={sceneMediaLoading[`${row.scene}-video`]}
                                   onClick={() => void handleRemoveSceneMedia(row.scene, "video")}
-                                  className="rounded text-slate-400 hover:text-red-300"
+                                  className="rounded text-slate-500 hover:text-red-600"
                                   title={`Remove clip for Scene ${pad}`}
                                 >
                                   <X className="h-2.5 w-2.5" />
@@ -1712,7 +1741,7 @@ export function StudioClient() {
                                 type="button"
                                 disabled={sceneMediaLoading[`${row.scene}-video`]}
                                 onClick={() => triggerSceneMediaUpload(row.scene, "video")}
-                                className="inline-flex items-center gap-1 rounded-full border border-dashed border-amber-500/60 bg-amber-950/40 px-2 py-0.5 text-[10px] font-medium text-amber-200 hover:bg-amber-900/50"
+                                className="inline-flex items-center gap-1 rounded-full border border-dashed border-amber-400 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100"
                                 title={`Upload video clip for Scene ${pad}`}
                               >
                                 {sceneMediaLoading[`${row.scene}-video`] ? (
@@ -1724,14 +1753,14 @@ export function StudioClient() {
                               </button>
                             )}
                             {row.voiceFile ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-sky-950/80 px-2 py-0.5 text-[10px] text-sky-300">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium text-sky-800">
                                 <Volume2 className="h-2.5 w-2.5" />
                                 {row.voiceFile}
                                 <button
                                   type="button"
                                   disabled={sceneMediaLoading[`${row.scene}-voice`]}
                                   onClick={() => triggerSceneMediaUpload(row.scene, "voice")}
-                                  className="ml-0.5 rounded px-1 text-[9px] font-semibold text-amber-300 hover:bg-sky-900"
+                                  className="ml-0.5 rounded px-1 text-[9px] font-semibold text-amber-700 hover:bg-sky-100"
                                   title={`Replace voiceover for Scene ${pad} (.m4a/.mp3/.wav)`}
                                 >
                                   replace
@@ -1740,7 +1769,7 @@ export function StudioClient() {
                                   type="button"
                                   disabled={sceneMediaLoading[`${row.scene}-voice`]}
                                   onClick={() => void handleRemoveSceneMedia(row.scene, "voice")}
-                                  className="rounded text-slate-400 hover:text-red-300"
+                                  className="rounded text-slate-500 hover:text-red-600"
                                   title={`Remove voiceover (revert Scene ${pad} to silent)`}
                                 >
                                   <X className="h-2.5 w-2.5" />
@@ -1751,7 +1780,7 @@ export function StudioClient() {
                                 type="button"
                                 disabled={sceneMediaLoading[`${row.scene}-voice`]}
                                 onClick={() => triggerSceneMediaUpload(row.scene, "voice")}
-                                className="inline-flex items-center gap-1 rounded-full border border-dashed border-sky-500/50 bg-sky-950/30 px-2 py-0.5 text-[10px] font-medium text-sky-200 hover:bg-sky-900/50"
+                                className="inline-flex items-center gap-1 rounded-full border border-dashed border-sky-400 bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-800 hover:bg-sky-100"
                                 title={`Upload individual voiceover (.m4a/.mp3/.wav) for Scene ${pad}`}
                               >
                                 {sceneMediaLoading[`${row.scene}-voice`] ? (
@@ -1766,30 +1795,30 @@ export function StudioClient() {
 
                           {!isEditing ? (
                             <>
-                              <p className="mt-1 text-xs text-slate-300">
+                              <p className="mt-1 text-xs text-slate-600">
                                 {row.captions}
                               </p>
                               {sm ? (
-                                <div className="mt-1.5 flex flex-wrap gap-1 text-[10px]">
-                                  <span className="rounded bg-amber-950/70 px-1.5 py-0.5 text-amber-200">
+                                <div className="mt-1.5 flex flex-wrap gap-1 text-[10px] font-medium">
+                                  <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-amber-800">
                                     {captionStyle === "auto"
                                       ? CAPTION_NAMES[sm.captionStyleIndex % 4]
                                       : captionStyle}
                                   </span>
-                                  <span className="rounded bg-rose-950/70 px-1.5 py-0.5 text-rose-200">
+                                  <span className="rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-rose-800">
                                     {titleStyle === "auto"
                                       ? TITLE_NAMES[sm.titleStyleIndex % 4]
                                       : titleStyle}
                                   </span>
-                                  <span className="rounded bg-teal-950/70 px-1.5 py-0.5 text-teal-200">
+                                  <span className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-teal-800">
                                     {motionStyle === "auto"
                                       ? MOTION_NAMES[sm.motionStyleIndex % MOTION_NAMES.length]
                                       : motionStyle}
                                   </span>
-                                  <span className="rounded bg-indigo-950/70 px-1.5 py-0.5 text-indigo-200">
+                                  <span className="rounded border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-indigo-800">
                                     {sm.captionColumnUsed}
                                   </span>
-                                  <span className="ml-1 font-mono text-slate-400">
+                                  <span className="ml-1 font-mono text-slate-500">
                                     {formatDuration(sm.durationSec)}
                                   </span>
                                 </div>
@@ -1803,7 +1832,7 @@ export function StudioClient() {
                                   setEditDraft((d) => ({ ...d, title: e.target.value }))
                                 }
                                 placeholder="Title"
-                                className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white"
+                                className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 outline-none focus:border-rose-500"
                               />
                               <input
                                 value={editDraft.captions}
@@ -1811,7 +1840,7 @@ export function StudioClient() {
                                   setEditDraft((d) => ({ ...d, captions: e.target.value }))
                                 }
                                 placeholder="Captions (| split)"
-                                className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white"
+                                className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 outline-none focus:border-rose-500"
                               />
                               <input
                                 value={editDraft.voiceTextHindi}
@@ -1822,20 +1851,20 @@ export function StudioClient() {
                                   }))
                                 }
                                 placeholder="Spoken Hindi / EN"
-                                className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white"
+                                className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 outline-none focus:border-rose-500"
                               />
                               <div className="flex gap-2 sm:col-span-3">
                                 <button
                                   type="button"
                                   onClick={() => void handleSaveInlineEdit(row.scene)}
-                                  className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white"
+                                  className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700"
                                 >
                                   <Check className="h-3 w-3" /> Save
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setEditingSceneNum(null)}
-                                  className="inline-flex items-center gap-1 rounded border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300"
+                                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] text-slate-700 hover:bg-slate-100"
                                 >
                                   <X className="h-3 w-3" /> Cancel
                                 </button>
@@ -1851,7 +1880,7 @@ export function StudioClient() {
                           type="button"
                           disabled={!sm}
                           onClick={() => handleSeekToScene(row.scene)}
-                          className="rounded-md border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 hover:text-amber-300 disabled:opacity-30"
+                          className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-amber-50 hover:text-amber-700 disabled:opacity-30"
                           title="Jump preview to this scene"
                         >
                           <Play className="h-3 w-3" />
@@ -1860,7 +1889,7 @@ export function StudioClient() {
                           type="button"
                           disabled={idx === 0}
                           onClick={() => void handleMoveScene(idx, -1)}
-                          className="rounded-md border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 disabled:opacity-30"
+                          className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30"
                           title="Move scene up"
                         >
                           <ArrowUp className="h-3 w-3" />
@@ -1869,7 +1898,7 @@ export function StudioClient() {
                           type="button"
                           disabled={idx === displayOrderedRows.length - 1}
                           onClick={() => void handleMoveScene(idx, 1)}
-                          className="rounded-md border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 disabled:opacity-30"
+                          className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30"
                           title="Move scene down"
                         >
                           <ArrowDown className="h-3 w-3" />
@@ -1884,7 +1913,7 @@ export function StudioClient() {
                               voiceTextHindi: row.voiceTextHindi,
                             });
                           }}
-                          className="rounded-md border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white"
+                          className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                           title="Edit title, captions & spoken text"
                         >
                           <Pencil className="h-3 w-3" />
@@ -1893,7 +1922,7 @@ export function StudioClient() {
                           type="button"
                           disabled={regenLoading[row.scene]}
                           onClick={() => void handleRegenerateVoice(row)}
-                          className="rounded-md border border-sky-700/60 bg-sky-950/50 p-1.5 text-sky-300 hover:bg-sky-900/60 disabled:opacity-40"
+                          className="rounded-md border border-sky-200 bg-sky-50 p-1.5 text-sky-700 hover:bg-sky-100 disabled:opacity-40"
                           title="Regenerate voiceover (Free TTS)"
                         >
                           {regenLoading[row.scene] ? (
@@ -1905,7 +1934,7 @@ export function StudioClient() {
                         <button
                           type="button"
                           onClick={() => void handleDeleteScene(row.scene)}
-                          className="rounded-md border border-slate-700 p-1.5 text-slate-400 hover:border-red-700/60 hover:bg-red-950/50 hover:text-red-300"
+                          className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 hover:border-red-300 hover:bg-red-50 hover:text-red-600"
                           title="Remove scene from sequence"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -1918,10 +1947,10 @@ export function StudioClient() {
             </div>
           </section>
 
-          <div className="flex items-center justify-between border-t border-slate-800 pt-3">
+          <div className="flex items-center justify-between border-t border-slate-200 pt-3">
             <Link
               href="/create"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Step 2 · Script &amp; Assets
@@ -1935,18 +1964,18 @@ export function StudioClient() {
 
         {/* Right Always-Visible Fixed 9:16 Live Preview Pane */}
         <aside className="flex flex-col gap-2.5 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pb-4">
-          <div className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 lg:min-h-0">
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs lg:min-h-0">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                <Play className="h-3.5 w-3.5 text-rose-400" />
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                <Play className="h-3.5 w-3.5 text-rose-600" />
                 Live 9:16 Preview
               </span>
-              <span className="font-mono text-[10px] text-slate-400">
+              <span className="font-mono text-[10px] text-slate-500">
                 1080×1920 · {Math.round(titleFontScale * 100)}%/{Math.round(captionFontScale * 100)}%
               </span>
             </div>
 
-            <div className="mx-auto flex w-full justify-center overflow-hidden rounded-xl border border-slate-800 bg-black shadow-2xl">
+            <div className="mx-auto flex w-full justify-center overflow-hidden rounded-xl border border-slate-300 bg-black shadow-lg">
               {manifest ? (
                 <Player
                   ref={playerRef}
@@ -1964,7 +1993,7 @@ export function StudioClient() {
                   }}
                 />
               ) : (
-                <div className="flex aspect-[9/16] max-h-[min(56vh,520px)] w-full items-center justify-center text-xs text-slate-500">
+                <div className="flex aspect-[9/16] max-h-[min(56vh,520px)] w-full items-center justify-center text-xs text-slate-400">
                   {loading ? "Loading…" : "No project loaded"}
                 </div>
               )}
@@ -1981,8 +2010,8 @@ export function StudioClient() {
                 }}
                 className={`flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition ${
                   hasPendingChanges
-                    ? "border-amber-400 bg-amber-500/20 text-amber-200 ring-2 ring-amber-400/50 shadow-lg shadow-amber-900/30 hover:bg-amber-500/30"
-                    : "border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white"
+                    ? "border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-400/60 shadow-md hover:bg-amber-200"
+                    : "border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title={
                   hasPendingChanges
@@ -1991,7 +2020,7 @@ export function StudioClient() {
                 }
               >
                 {hasPendingChanges ? (
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-amber-600" />
                 ) : null}
                 <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
                 {hasPendingChanges ? "Reload Preview (Apply Changes)" : "Reload Preview"}
@@ -2001,7 +2030,7 @@ export function StudioClient() {
                 type="button"
                 disabled={isRenderActive || !manifest || readyCount === 0}
                 onClick={() => setConfirmOpen(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-700 to-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition hover:from-rose-600 hover:to-rose-500 disabled:cursor-not-allowed disabled:opacity-55"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose-500/20 transition hover:from-rose-700 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-55"
               >
                 {isRenderActive ? (
                   <>
@@ -2018,16 +2047,16 @@ export function StudioClient() {
             </div>
 
             {isRenderActive ? (
-              <div className="mt-2.5 rounded-xl border border-rose-500/30 bg-slate-950/80 p-2.5">
+              <div className="mt-2.5 rounded-xl border border-rose-200 bg-rose-50 p-2.5">
                 <div className="mb-1 flex justify-between text-[11px]">
-                  <span className="truncate text-amber-200">
+                  <span className="truncate font-medium text-amber-800">
                     {renderStatus?.stage || "Working…"}
                   </span>
-                  <span className="font-mono font-bold text-white">{progressPct}%</span>
+                  <span className="font-mono font-bold text-slate-900">{progressPct}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
-                    className="progress-bar-animated h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-teal-400 transition-all duration-500"
+                    className="progress-bar-animated h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-500 to-teal-500 transition-all duration-500"
                     style={{ width: `${Math.max(3, progressPct)}%` }}
                   />
                 </div>
@@ -2037,8 +2066,8 @@ export function StudioClient() {
             {!isRenderActive &&
             renderStatus?.hasExistingOutput &&
             renderStatus.downloadUrl ? (
-              <div className="mt-3 space-y-2 rounded-xl border border-emerald-800/60 bg-emerald-950/40 p-3">
-                <div className="flex items-center justify-between text-xs font-medium text-emerald-300">
+              <div className="mt-3 space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                <div className="flex items-center justify-between text-xs font-semibold text-emerald-800">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4" />
                     {renderStatus.status === "done" ? "Render complete" : "Latest ready"}
@@ -2050,13 +2079,13 @@ export function StudioClient() {
                   ) : null}
                 </div>
                 {renderStatus.sizeWarning ? (
-                  <p className="rounded border border-amber-700/60 bg-amber-950/50 px-2 py-1 text-[11px] text-amber-200">
+                  <p className="rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
                     {renderStatus.sizeWarning}
                   </p>
                 ) : null}
                 <a
                   href={renderStatus.downloadUrl}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
                 >
                   <Download className="h-4 w-4" />
                   Download final_video.mp4
@@ -2067,17 +2096,17 @@ export function StudioClient() {
             {!isRenderActive &&
             renderStatus?.status === "error" &&
             renderStatus.error ? (
-              <div className="mt-2.5 rounded-xl border border-red-800/60 bg-red-950/40 p-2.5 text-xs text-red-200">
+              <div className="mt-2.5 rounded-xl border border-red-200 bg-red-50 p-2.5 text-xs text-red-800">
                 {renderStatus.error}
               </div>
             ) : null}
 
             {renderLogs.length > 0 ? (
-              <details className="mt-2.5 rounded-lg border border-slate-800 bg-slate-950 p-2">
-                <summary className="cursor-pointer text-[11px] text-slate-400">
+              <details className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50 p-2">
+                <summary className="cursor-pointer text-[11px] font-medium text-slate-600">
                   Render logs ({renderLogs.length})
                 </summary>
-                <pre className="mt-1.5 max-h-36 overflow-auto whitespace-pre-wrap font-mono text-[10px] text-slate-300">
+                <pre className="mt-1.5 max-h-36 overflow-auto whitespace-pre-wrap font-mono text-[10px] text-slate-700">
                   {renderLogs.join("\n")}
                 </pre>
               </details>

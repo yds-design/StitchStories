@@ -151,12 +151,12 @@ export function StylePreviewCard({
   return (
     <div className="flex flex-col items-center">
       {label ? (
-        <span className="mb-1.5 text-[11px] font-medium text-slate-400">
+        <span className="mb-1.5 text-[11px] font-medium text-slate-600">
           {label}
         </span>
       ) : null}
       <div
-        className={`overflow-hidden rounded-xl border border-slate-700/80 bg-black shadow-lg ${
+        className={`overflow-hidden rounded-xl border border-slate-300 bg-black shadow-md ${
           compact ? "w-[138px]" : "w-[180px]"
         }`}
         style={{ aspectRatio: "9 / 16" }}

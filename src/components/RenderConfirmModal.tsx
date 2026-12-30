@@ -152,16 +152,16 @@ export function RenderConfirmModal({
   const canConfirm = rightsConfirmed && ownerAccepted;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-700 bg-[#0d1322] p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs">
+      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-              <Sparkles className="h-5 w-5 text-amber-300" />
+            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+              <Sparkles className="h-5 w-5 text-amber-500" />
               Confirm Styling &amp; Rights for{" "}
-              <span className="text-rose-400">{folder}</span>
+              <span className="text-rose-600">{folder}</span>
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600">
               {hasPrevious
                 ? "Previous output/styling detected — choose whether to keep previous styling or apply new caption & title styling before rendering."
                 : "Choose your caption styling, animated title card style, font sizes, and audio/quality options before rendering."}
@@ -170,7 +170,7 @@ export function RenderConfirmModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
           >
             <X className="h-5 w-5" />
           </button>
@@ -183,26 +183,26 @@ export function RenderConfirmModal({
               onClick={() => setMode("keep")}
               className={`rounded-xl border p-4 text-left transition ${
                 mode === "keep"
-                  ? "border-teal-400 bg-teal-950/30 ring-1 ring-teal-400/50"
-                  : "border-slate-800 bg-slate-900/60 hover:border-slate-600"
+                  ? "border-teal-500 bg-teal-50 ring-1 ring-teal-500/40"
+                  : "border-slate-200 bg-slate-50 hover:border-slate-300"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-white">
+                <span className="text-sm font-semibold text-slate-900">
                   Keep Previous Styling
                 </span>
                 {mode === "keep" ? (
-                  <Check className="h-4 w-4 text-teal-400" />
+                  <Check className="h-4 w-4 text-teal-600" />
                 ) : null}
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-slate-300">
-                <span className="rounded bg-slate-800 px-2 py-0.5">
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-slate-700">
+                <span className="rounded border border-slate-200 bg-white px-2 py-0.5">
                   Caption: {getCaptionLabel(prevConfig.captionStyle)}
                 </span>
-                <span className="rounded bg-slate-800 px-2 py-0.5">
+                <span className="rounded border border-slate-200 bg-white px-2 py-0.5">
                   Title: {getTitleLabel(prevConfig.titleStyle)}
                 </span>
-                <span className="rounded bg-slate-800 px-2 py-0.5">
+                <span className="rounded border border-slate-200 bg-white px-2 py-0.5">
                   {prevConfig.qualityPreset}
                 </span>
               </div>
@@ -213,19 +213,19 @@ export function RenderConfirmModal({
               onClick={() => setMode("new")}
               className={`rounded-xl border p-4 text-left transition ${
                 mode === "new"
-                  ? "border-amber-400 bg-amber-950/25 ring-1 ring-amber-400/50"
-                  : "border-slate-800 bg-slate-900/60 hover:border-slate-600"
+                  ? "border-amber-500 bg-amber-50 ring-1 ring-amber-500/40"
+                  : "border-slate-200 bg-slate-50 hover:border-slate-300"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-white">
+                <span className="text-sm font-semibold text-slate-900">
                   Use New Caption / Title Styling
                 </span>
                 {mode === "new" ? (
-                  <Check className="h-4 w-4 text-amber-400" />
+                  <Check className="h-4 w-4 text-amber-600" />
                 ) : null}
               </div>
-              <p className="mt-2 text-[11px] text-slate-300">
+              <p className="mt-2 text-[11px] text-slate-600">
                 Pick fresh Canva-style fonts, sizes, Fade/Slice animations, audio &amp; quality presets.
               </p>
             </button>
@@ -238,7 +238,7 @@ export function RenderConfirmModal({
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Caption Styling
                     </label>
                     <select
@@ -246,7 +246,7 @@ export function RenderConfirmModal({
                       onChange={(e) =>
                         setNewCaptionStyle(e.target.value as CaptionStylePreset)
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       {CAPTION_STYLE_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>
@@ -257,7 +257,7 @@ export function RenderConfirmModal({
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Title Card Styling
                     </label>
                     <select
@@ -265,7 +265,7 @@ export function RenderConfirmModal({
                       onChange={(e) =>
                         setNewTitleStyle(e.target.value as TitleStylePreset)
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       {TITLE_STYLE_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>
@@ -278,7 +278,7 @@ export function RenderConfirmModal({
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Motion Entry / Exit
                     </label>
                     <select
@@ -286,7 +286,7 @@ export function RenderConfirmModal({
                       onChange={(e) =>
                         setNewMotionStyle(e.target.value as MotionStylePreset)
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       {MOTION_STYLE_OPTIONS.map((m) => (
                         <option key={m.value} value={m.value}>
@@ -297,7 +297,7 @@ export function RenderConfirmModal({
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Bottom Caption Column
                     </label>
                     <select
@@ -305,7 +305,7 @@ export function RenderConfirmModal({
                       onChange={(e) =>
                         setNewCaptionColumn(e.target.value as CaptionSourceColumn)
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       <option value="auto">Auto Mix (Hinglish ↔ Hindi)</option>
                       <option value="captions">captions (Hinglish)</option>
@@ -319,7 +319,7 @@ export function RenderConfirmModal({
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Clip Original Audio
                     </label>
                     <select
@@ -327,7 +327,7 @@ export function RenderConfirmModal({
                       onChange={(e) =>
                         setNewClipAudioMode(e.target.value as ClipAudioMode)
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       <option value="mute">Mute clip audio (voice only)</option>
                       <option value="duck">Duck under voiceover (18%)</option>
@@ -335,7 +335,7 @@ export function RenderConfirmModal({
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Output Quality / File Size
                     </label>
                     <select
@@ -343,7 +343,7 @@ export function RenderConfirmModal({
                       onChange={(e) =>
                         setNewQualityPreset(e.target.value as QualityPreset)
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-rose-500"
                     >
                       <option value="compact">Compact (CRF 28 · smallest)</option>
                       <option value="balanced">Balanced (CRF 22 · recommended)</option>
@@ -354,9 +354,9 @@ export function RenderConfirmModal({
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <div className="mb-1 flex items-center justify-between text-xs text-slate-300">
+                    <div className="mb-1 flex items-center justify-between text-xs text-slate-700">
                       <span>Title Font Size</span>
-                      <span className="font-mono text-amber-300">
+                      <span className="font-mono font-semibold text-amber-700">
                         {Math.round(newTitleFontScale * 100)}%
                       </span>
                     </div>
@@ -364,7 +364,7 @@ export function RenderConfirmModal({
                       <button
                         type="button"
                         onClick={() => setNewTitleFontScale((v) => clamp(v - 0.1))}
-                        className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                        className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-200"
                       >
                         −
                       </button>
@@ -377,12 +377,12 @@ export function RenderConfirmModal({
                         onChange={(e) =>
                           setNewTitleFontScale(Number.parseFloat(e.target.value))
                         }
-                        className="w-full accent-amber-400"
+                        className="w-full accent-amber-500"
                       />
                       <button
                         type="button"
                         onClick={() => setNewTitleFontScale((v) => clamp(v + 0.1))}
-                        className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                        className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-200"
                       >
                         +
                       </button>
@@ -390,9 +390,9 @@ export function RenderConfirmModal({
                   </div>
 
                   <div>
-                    <div className="mb-1 flex items-center justify-between text-xs text-slate-300">
+                    <div className="mb-1 flex items-center justify-between text-xs text-slate-700">
                       <span>Caption Font Size</span>
-                      <span className="font-mono text-teal-300">
+                      <span className="font-mono font-semibold text-teal-700">
                         {Math.round(newCaptionFontScale * 100)}%
                       </span>
                     </div>
@@ -400,7 +400,7 @@ export function RenderConfirmModal({
                       <button
                         type="button"
                         onClick={() => setNewCaptionFontScale((v) => clamp(v - 0.1))}
-                        className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                        className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-200"
                       >
                         −
                       </button>
@@ -413,12 +413,12 @@ export function RenderConfirmModal({
                         onChange={(e) =>
                           setNewCaptionFontScale(Number.parseFloat(e.target.value))
                         }
-                        className="w-full accent-teal-400"
+                        className="w-full accent-teal-600"
                       />
                       <button
                         type="button"
                         onClick={() => setNewCaptionFontScale((v) => clamp(v + 0.1))}
-                        className="rounded border border-slate-700 px-2 py-0.5 text-xs hover:bg-slate-800"
+                        className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-200"
                       >
                         +
                       </button>
@@ -435,15 +435,15 @@ export function RenderConfirmModal({
                     setNewCaptionColumn("auto");
                     setNewSeed((s) => s + 1);
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-900/40"
+                  className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100"
                 >
                   <Shuffle className="h-3.5 w-3.5" />
                   Randomize All Scenes (Auto Mix every other scene)
                 </button>
               </>
             ) : (
-              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-300">
-                <p className="font-semibold text-teal-300">
+              <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
+                <p className="font-semibold text-teal-700">
                   Re-using saved styling for {folder}:
                 </p>
                 <p>• Caption: <strong>{getCaptionLabel(prevConfig.captionStyle)}</strong></p>
@@ -458,7 +458,7 @@ export function RenderConfirmModal({
             )}
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-3">
             <StylePreviewCard
               manifest={manifest}
               captionStyle={activeChoice.captionStyle}
@@ -473,8 +473,8 @@ export function RenderConfirmModal({
         </div>
 
         {/* Mandatory Ownership & Rights Gate */}
-        <div className="mt-5 space-y-2 rounded-xl border border-amber-700/50 bg-amber-950/25 p-3.5 text-xs text-amber-100">
-          <div className="flex items-center gap-2 font-semibold text-amber-300">
+        <div className="mt-5 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
+          <div className="flex items-center gap-2 font-semibold text-amber-800">
             <ShieldAlert className="h-4 w-4" />
             Required Owner Consent (logged to .consent-log.json)
           </div>
@@ -483,7 +483,7 @@ export function RenderConfirmModal({
               type="checkbox"
               checked={rightsConfirmed}
               onChange={(e) => setRightsConfirmed(e.target.checked)}
-              className="mt-0.5 accent-amber-400"
+              className="mt-0.5 accent-amber-600"
             />
             <span>
               I confirm I own or hold valid rights/licenses to all clips, narration, scripts, images, and music in this project.
@@ -494,7 +494,7 @@ export function RenderConfirmModal({
               type="checkbox"
               checked={ownerAccepted}
               onChange={(e) => setOwnerAccepted(e.target.checked)}
-              className="mt-0.5 accent-amber-400"
+              className="mt-0.5 accent-amber-600"
             />
             <span>
               I accept sole responsibility for this video and any copyright, likeness, or platform-policy violations.
@@ -502,11 +502,11 @@ export function RenderConfirmModal({
           </label>
         </div>
 
-        <div className="mt-5 flex items-center justify-end gap-3 border-t border-slate-800 pt-4">
+        <div className="mt-5 flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
           >
             Cancel
           </button>
@@ -519,7 +519,7 @@ export function RenderConfirmModal({
                 mode,
               })
             }
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-700 to-amber-600 px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:from-rose-600 hover:to-amber-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-600 to-amber-500 px-5 py-2 text-sm font-semibold text-white shadow-md transition hover:from-rose-700 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Film className="h-4 w-4" />
             {mode === "keep"
