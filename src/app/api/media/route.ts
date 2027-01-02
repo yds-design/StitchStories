@@ -19,6 +19,10 @@ const MIME_MAP: Record<string, string> = {
   ".aac": "audio/aac",
   ".ogg": "audio/ogg",
   ".flac": "audio/flac",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".csv": "text/csv; charset=utf-8",
 };
 

@@ -14,9 +14,22 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { AppHeader } from "@/components/AppHeader";
+import {
+  CustomProvidersSection,
+  type MaskedCustomProviderUI,
+  type MaskedCustomVaultKeyUI,
+} from "@/components/CustomProvidersSection";
 import { DesignMdUploader } from "@/components/DesignMdUploader";
 import type { ApiKeyProvider, AppSettings } from "@/lib/appSettings";
 import type { StyleLibraryState, StylePack } from "@/lib/styleLibrary";
+
+const GEMINI_MODEL_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite (recommended · fast)" },
+  { value: "gemini-helium", label: "gemini-helium (default general-purpose)" },
+  { value: "gemini-4-hydrogen", label: "gemini-4-hydrogen (fast general)" },
+  { value: "gemini-4-neon", label: "gemini-4-neon (paid · high intelligence)" },
+  { value: "gemini-4-carbon", label: "gemini-4-carbon (paid · deepest reasoning)" },
+];
 
 const KEY_PROVIDERS: Array<{
   id: ApiKeyProvider;
@@ -24,7 +37,12 @@ const KEY_PROVIDERS: Array<{
   hint: string;
   phase: "active" | "phase2";
 }> = [
-  { id: "gemini", label: "Google Gemini", hint: "gemini-2.5-flash (free tier)", phase: "active" },
+  {
+    id: "gemini",
+    label: "Google Gemini",
+    hint: "Interactions API · x-goog-api-key (free tier)",
+    phase: "active",
+  },
   { id: "groq", label: "Groq (Llama 3.3)", hint: "llama-3.3-70b (fast free tier)", phase: "active" },
   { id: "openai", label: "OpenAI", hint: "gpt-4o-mini (sk-...)", phase: "active" },
   { id: "anthropic", label: "Anthropic Claude", hint: "claude-3-5-sonnet (sk-ant-...)", phase: "active" },
@@ -37,6 +55,13 @@ export default function SettingsPage() {
   const [keys, setKeys] = useState<
     Record<ApiKeyProvider, { configured: boolean; masked: string }> | null
   >(null);
+  const [customProviders, setCustomProviders] = useState<MaskedCustomProviderUI[]>([]);
+  const [customVaultKeys, setCustomVaultKeys] = useState<MaskedCustomVaultKeyUI[]>([]);
+  const [encryptionStatus, setEncryptionStatus] = useState<{
+    algorithm: string;
+    keySource: string;
+    encryptedOnDisk: boolean;
+  } | null>(null);
   const [keyDrafts, setKeyDrafts] = useState<Partial<Record<ApiKeyProvider, string>>>({});
   const [testResults, setTestResults] = useState<
     Partial<Record<ApiKeyProvider, { ok: boolean; message: string }>>
@@ -63,6 +88,9 @@ export default function SettingsPage() {
       const data = await sRes.json();
       setSettings(data.settings);
       setKeys(data.keys);
+      setCustomProviders(data.customProviders ?? []);
+      setCustomVaultKeys(data.customVaultKeys ?? []);
+      setEncryptionStatus(data.encryptionStatus ?? null);
       setBannedDraft((data.settings.bannedWords ?? []).join(", "));
       setOwnerDraft((data.settings.ownerUnlimitedEmails ?? []).join(", "));
     }
@@ -252,11 +280,17 @@ export default function SettingsPage() {
                       BYOK API Keys (Stored Locally, Server-Side Only)
                     </h2>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      Saved in gitignored <code>config/.secrets.json</code> (or reads{" "}
-                      <code>.env.local</code>). Never exposed to browser JS.
+                      Encrypted at rest with{" "}
+                      <strong className="text-emerald-700">
+                        {encryptionStatus?.algorithm?.toUpperCase() || "AES-256-GCM"}
+                      </strong>{" "}
+                      in gitignored <code>config/.secrets.json</code>. Never sent to browser JS.
                     </p>
                   </div>
-                  <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    {encryptionStatus?.encryptedOnDisk ? "Encrypted" : "AES-256 Ready"}
+                  </span>
                 </div>
 
                 <div className="space-y-2">
@@ -320,6 +354,46 @@ export default function SettingsPage() {
                             {test.message}
                           </span>
                         ) : null}
+                        {id === "gemini" ? (
+                          <div className="flex w-full flex-wrap items-center gap-2 border-t border-slate-200 pt-2">
+                            <span className="text-[11px] font-medium text-slate-600">
+                              Gemini Model (Interactions API):
+                            </span>
+                            <select
+                              value={settings.geminiModel}
+                              onChange={(e) => {
+                                const nextModel = e.target.value;
+                                setSettings({ ...settings, geminiModel: nextModel });
+                                void fetch("/api/settings", {
+                                  method: "PUT",
+                                  headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({ geminiModel: nextModel }),
+                                }).then((res) => {
+                                  if (res.ok) {
+                                    setNotice({
+                                      type: "ok",
+                                      text: `Switched Gemini model to ${nextModel} (Interactions API).`,
+                                    });
+                                  }
+                                });
+                              }}
+                              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-900 outline-none focus:border-rose-500"
+                            >
+                              {GEMINI_MODEL_OPTIONS.map((m) => (
+                                <option key={m.value} value={m.value}>
+                                  {m.label}
+                                </option>
+                              ))}
+                              {!GEMINI_MODEL_OPTIONS.some(
+                                (m) => m.value === settings.geminiModel
+                              ) ? (
+                                <option value={settings.geminiModel}>
+                                  {settings.geminiModel} (custom)
+                                </option>
+                              ) : null}
+                            </select>
+                          </div>
+                        ) : null}
                       </div>
                     );
                   })}
@@ -336,6 +410,15 @@ export default function SettingsPage() {
                 </div>
               </section>
             </div>
+
+            {/* Custom OpenAI-Compatible Providers + Custom API Key Vault */}
+            <CustomProvidersSection
+              customProviders={customProviders}
+              customVaultKeys={customVaultKeys}
+              onProvidersChanged={setCustomProviders}
+              onVaultChanged={setCustomVaultKeys}
+              onNotice={setNotice}
+            />
 
             {/* File Size & Dynamic Scene Limit */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">

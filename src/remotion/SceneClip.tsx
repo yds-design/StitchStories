@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   interpolate,
   OffthreadVideo,
   Sequence,
@@ -414,7 +415,8 @@ export const SceneClip: React.FC<SceneClipProps> = ({
   clipAudioMode = "mute",
   activePack,
 }) => {
-  const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
   const playbackRate = slowMo > 0 ? 1 / slowMo : 1;
   const titleDurationFrames = Math.max(
     1,
@@ -430,20 +432,47 @@ export const SceneClip: React.FC<SceneClipProps> = ({
         : 0.85
       : 0;
 
+  // Smooth alternating Ken Burns motion for still image scenes
+  const isEven = scene.sceneIndex % 2 === 0;
+  const imgProgress = interpolate(
+    frame,
+    [0, Math.max(1, durationInFrames)],
+    [0, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
+  const imgScale = isEven
+    ? interpolate(imgProgress, [0, 1], [1.0, 1.12])
+    : interpolate(imgProgress, [0, 1], [1.12, 1.0]);
+  const imgPanX = isEven
+    ? interpolate(imgProgress, [0, 1], [-1.5, 1.5])
+    : interpolate(imgProgress, [0, 1], [1.5, -1.5]);
+
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+    <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
       {scene.clipUrl ? (
-        <OffthreadVideo
-          src={scene.clipUrl}
-          playbackRate={playbackRate}
-          muted={clipAudioMode === "mute"}
-          volume={clipVolume}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
+        scene.clipKind === "image" ? (
+          <Img
+            src={scene.clipUrl}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `scale(${imgScale.toFixed(4)}) translateX(${imgPanX.toFixed(2)}%)`,
+            }}
+          />
+        ) : (
+          <OffthreadVideo
+            src={scene.clipUrl}
+            playbackRate={playbackRate}
+            muted={clipAudioMode === "mute"}
+            volume={clipVolume}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        )
       ) : null}
 
       {/* Subtle top & bottom gradient scrims for crisp Canva readability */}

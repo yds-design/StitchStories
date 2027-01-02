@@ -23,7 +23,7 @@ import { AppHeader } from "@/components/AppHeader";
 const FLOW_NODES = [
   {
     step: "01",
-    title: "Setup & Design",
+    title: "Setup & Keys",
     href: "/settings",
     color: "from-indigo-50 to-white border-indigo-200",
     badge: "bg-indigo-100 text-indigo-800",
@@ -32,23 +32,23 @@ const FLOW_NODES = [
     bullets: [
       "Upload optional global design.md (colors & fonts)",
       "Set file-size caps (5 MB clip, max output MB → max scenes)",
-      "Add optional BYOK API keys (Gemini / Groq / OpenAI / Claude)",
+      "Add BYOK keys (Gemini / Groq / OpenAI / Claude) or Custom Providers",
       "Auto-refresh Canva-inspired style packs every 15–30 days",
     ],
   },
   {
     step: "02",
-    title: "Script & Assets",
+    title: "Script, Ref & Plan",
     href: "/create",
     color: "from-rose-50 to-white border-rose-200",
     badge: "bg-rose-100 text-rose-800",
     iconColor: "text-rose-600",
     icon: Wand2,
     bullets: [
-      "Paste a script (₹0, no API key) OR generate via AI prompt",
-      "Mix own uploads with AI per scene (video, image, audio)",
-      "Generate free Hindi / Indian English voices (edge-tts)",
-      "Save directly to content/<project>/captions.csv & scenes.json",
+      "Lock a Primary Character Reference (optional scene overrides)",
+      "Paste a script (₹0) or generate a Master Plan + conflict check",
+      "Upload Video per scene (drag-drop or button) + preview clips",
+      "Generate free Hindi/English voiceovers (edge-tts) & inspect Logs",
     ],
   },
   {
@@ -99,20 +99,20 @@ export default function GuidePage() {
               href="/settings"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
-              Step 1 · Setup
+              PHASE 1 · Setup &amp; Keys
             </Link>
             <Link
               href="/create"
               className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
             >
-              Step 2 · Script &amp; Assets
+              PHASE 2 · Script, Ref &amp; Plan
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-rose-700"
             >
-              Step 3 · Studio &amp; Render
+              PHASE 3 · Studio &amp; Render
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -337,16 +337,16 @@ export default function GuidePage() {
             </h3>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-relaxed text-slate-700">
               <li>
-                <em>Optional:</em> Add a BYOK API key (Gemini / Groq / OpenAI / Claude) and upload your <code className="rounded bg-slate-100 px-1">design.md</code> in <strong>Setup &amp; Design</strong> (<code className="rounded bg-slate-100 px-1">/settings</code>).
+                <em>Optional:</em> Add a BYOK key (Gemini / Groq / OpenAI / Claude) or Custom Provider and upload <code className="rounded bg-slate-100 px-1">design.md</code> in <strong>PHASE 1 · Setup &amp; Keys</strong> (<code className="rounded bg-slate-100 px-1">/settings</code>).
               </li>
               <li>
-                Go to <strong>Script &amp; Assets</strong> (<code className="rounded bg-slate-100 px-1">/create</code>), choose <strong>Paste Script (₹0)</strong> or <strong>AI Prompt</strong>, confirm owner rights, and generate your storyboard.
+                Go to <strong>PHASE 2 · Script, Ref &amp; Plan</strong> (<code className="rounded bg-slate-100 px-1">/create</code>), upload your optional <strong>Primary Character Reference</strong>, choose <strong>Paste Script (₹0)</strong> or <strong>AI Prompt</strong>, confirm owner rights, and review the generated <strong>Master Plan &amp; Conflicts</strong>.
               </li>
               <li>
-                Click <strong>Generate Voice (₹0)</strong> per scene to create crisp Hindi/English narration via <code className="rounded bg-slate-100 px-1">edge-tts</code>.
+                In the <strong>Storyboard Editor</strong>: drag &amp; drop or click <strong>Upload Video</strong> per scene (click any thumbnail to preview), collapse/reorder scenes (<code className="rounded bg-slate-100 px-1">↑ ↓</code>), and click <strong>Generate (₹0)</strong> for Hindi/English narration via <code className="rounded bg-slate-100 px-1">edge-tts</code>. Use the top <strong>Logs</strong> button anytime to inspect diagnostics inline.
               </li>
               <li>
-                Click <strong>Next: Step 3 · Studio &amp; Render</strong> at the top — your project folder and all settings carry over automatically!
+                Watch the sticky <strong>Save CSV &amp; Scenes</strong> bar for unsaved edits, then click <strong>Next: Step 3 · Studio &amp; Render</strong> — your project folder and all settings carry over automatically!
               </li>
             </ol>
           </div>
@@ -375,6 +375,14 @@ export default function GuidePage() {
               <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
                 <code className="font-semibold text-rose-700">captions.csv</code>
                 <span className="text-slate-500">Use <code className="rounded bg-white px-1">|</code> to split caption beats</span>
+              </div>
+              <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                <code className="font-semibold text-indigo-700">character_ref.*</code>
+                <span className="text-slate-500">Primary character ref (+ scene overrides)</span>
+              </div>
+              <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                <code className="font-semibold text-slate-700">logs/*.log</code>
+                <span className="text-slate-500">View inline via top <strong>Logs</strong> button</span>
               </div>
               <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
                 <code className="font-semibold text-indigo-700">design.md</code>

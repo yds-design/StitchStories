@@ -10,6 +10,7 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Copy,
   Download,
   Film,
   FolderPlus,
@@ -20,6 +21,7 @@ import {
   Pencil,
   Play,
   RefreshCw,
+  ScrollText,
   Shuffle,
   SlidersHorizontal,
   Sparkles,
@@ -75,7 +77,9 @@ import {
 import { CityVideo } from "@/remotion/CityVideo";
 import { AppHeader } from "./AppHeader";
 import { DesignMdUploader } from "./DesignMdUploader";
+import { ProjectLogsModal } from "./ProjectLogsModal";
 import { RenderConfirmModal, type StyleChoice } from "./RenderConfirmModal";
+import { YouTubePublishTab } from "./YouTubePublishTab";
 
 function formatDuration(sec: number | null | undefined): string {
   if (sec == null || !Number.isFinite(sec)) return "—";
@@ -108,7 +112,7 @@ const MOTION_NAMES = [
   "Curtain",
 ];
 
-type DeskTab = "styles" | "audio" | "upload";
+type DeskTab = "styles" | "audio" | "upload" | "youtube";
 
 interface EditableRow {
   scene: number;
@@ -202,6 +206,9 @@ export function StudioClient() {
 
   const [renderStatus, setRenderStatus] = useState<RenderStatusInfo | null>(null);
   const [renderLogs, setRenderLogs] = useState<string[]>([]);
+  const [copiedLogs, setCopiedLogs] = useState<boolean>(false);
+  const [copiedError, setCopiedError] = useState<boolean>(false);
+  const [logsModalOpen, setLogsModalOpen] = useState<boolean>(false);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [startingRender, setStartingRender] = useState<boolean>(false);
 
@@ -735,7 +742,7 @@ export function StudioClient() {
     if (!input) return;
     input.accept =
       kind === "video"
-        ? "video/*,.mp4,.mov,.webm,.mkv,.m4v"
+        ? "video/*,image/*,.mp4,.mov,.webm,.mkv,.m4v,.png,.jpg,.jpeg,.webp"
         : "audio/*,.m4a,.mp3,.wav,.aac,.ogg,.flac";
     input.value = "";
     input.click();
@@ -758,7 +765,7 @@ export function StudioClient() {
       const fd = new FormData();
       fd.append("folder", folder);
       fd.append("scene", String(target.scene));
-      fd.append("kind", target.kind);
+      fd.append("kind", target.kind === "video" ? "visual" : "voice");
       fd.append("file", file);
 
       const res = await fetch("/api/scene-media", { method: "POST", body: fd });
@@ -1195,19 +1202,72 @@ export function StudioClient() {
 
           {/* Top-Visible Error & Status Notices (above the fold, no scrolling needed!) */}
           {error ? (
-            <div className="flex items-start justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800 shadow-xs">
-              <div className="flex items-start gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800 shadow-xs">
+              <div className="flex min-w-0 flex-1 items-start gap-2">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                <span>{error}</span>
+                <span className="break-words">{error}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => setError(null)}
-                className="rounded p-0.5 text-red-500 hover:bg-red-100 hover:text-red-800"
-                title="Dismiss error"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(error);
+                    setCopiedError(true);
+                    setTimeout(() => setCopiedError(false), 1800);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-white px-2 py-1 text-[10px] font-semibold text-red-800 hover:bg-red-100"
+                  title="Copy error message"
+                >
+                  <Copy className="h-3 w-3" />
+                  {copiedError ? "Copied" : "Copy"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLogsModalOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-white px-2 py-1 text-[10px] font-semibold text-red-800 hover:bg-red-100"
+                  title="Browse saved diagnostic logs for this project"
+                >
+                  <ScrollText className="h-3 w-3" />
+                  View Logs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const body = [
+                      `StitchStories Studio Error Log`,
+                      `Timestamp: ${new Date().toISOString()}`,
+                      `Project Folder: ${folder}`,
+                      `Error:`,
+                      error,
+                      ...(renderLogs.length > 0
+                        ? ["", "Recent Render Logs:", ...renderLogs]
+                        : []),
+                    ].join("\n");
+                    const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `${folder}-studio-error-${Date.now()}.log`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg bg-red-700 px-2 py-1 text-[10px] font-semibold text-white hover:bg-red-800"
+                  title="Save error and recent render logs as a .log file"
+                >
+                  <Download className="h-3 w-3" />
+                  Save Log
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setError(null)}
+                  className="rounded p-0.5 text-red-500 hover:bg-red-100 hover:text-red-800"
+                  title="Dismiss error"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           ) : null}
           {seqNotice ? (
@@ -1236,6 +1296,7 @@ export function StudioClient() {
                     { id: "styles", label: "Styles & Fonts", icon: Sparkles },
                     { id: "audio", label: "Audio & Output", icon: SlidersHorizontal },
                     { id: "upload", label: "Upload Media", icon: Upload },
+                    { id: "youtube", label: "YouTube", icon: Video },
                   ] as const
                 ).map(({ id, label, icon: Icon }) => (
                   <button
@@ -1642,6 +1703,13 @@ export function StudioClient() {
                     <p className="mt-2 text-xs font-medium text-emerald-700">{uploadNotice}</p>
                   ) : null}
                 </div>
+              ) : null}
+
+              {deskTab === "youtube" ? (
+                <YouTubePublishTab
+                  folder={folder}
+                  sceneTitles={displayOrderedRows.map((r) => r.title)}
+                />
               ) : null}
             </div>
           </section>
@@ -2102,9 +2170,54 @@ export function StudioClient() {
             ) : null}
 
             {renderLogs.length > 0 ? (
-              <details className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50 p-2">
-                <summary className="cursor-pointer text-[11px] font-medium text-slate-600">
-                  Render logs ({renderLogs.length})
+              <details className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50 p-2" open>
+                <summary className="flex cursor-pointer items-center justify-between gap-2 text-[11px] font-medium text-slate-600">
+                  <span>Render logs ({renderLogs.length})</span>
+                  <span
+                    className="flex items-center gap-1"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        void navigator.clipboard?.writeText(renderLogs.join("\n"));
+                        setCopiedLogs(true);
+                        setTimeout(() => setCopiedLogs(false), 2000);
+                      }}
+                      className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
+                      title="Copy render logs to clipboard"
+                    >
+                      {copiedLogs ? (
+                        <Check className="h-2.5 w-2.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="h-2.5 w-2.5" />
+                      )}
+                      {copiedLogs ? "Copied" : "Copy"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const blob = new Blob([renderLogs.join("\n")], {
+                          type: "text/plain;charset=utf-8",
+                        });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = `${folder}-render-log.txt`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                      }}
+                      className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
+                      title="Save render logs as .txt file"
+                    >
+                      <Download className="h-2.5 w-2.5" />
+                      Save
+                    </button>
+                  </span>
                 </summary>
                 <pre className="mt-1.5 max-h-36 overflow-auto whitespace-pre-wrap font-mono text-[10px] text-slate-700">
                   {renderLogs.join("\n")}
@@ -2138,6 +2251,12 @@ export function StudioClient() {
           onConfirm={(chosen) => void executeRender(chosen)}
         />
       ) : null}
+
+      <ProjectLogsModal
+        open={logsModalOpen}
+        onClose={() => setLogsModalOpen(false)}
+        defaultFolder={folder}
+      />
     </div>
   );
 }

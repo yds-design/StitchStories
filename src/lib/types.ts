@@ -81,12 +81,19 @@ export interface ProjectPipelineConfig {
   outputDestination: "local" | "google_drive" | "both_dev";
   driveFolderId: string;
   autoPurgeAfterUpload: boolean;
+  primaryRefFile?: string;
+  primaryRefKind?: "image" | "video";
+  characterLockNote?: string;
+  aspectRatio?: "9:16" | "16:9" | "1:1";
   updatedAt: string;
 }
 
 export interface StoryboardScene {
   scene: number;
   title: string;
+  timeRange?: string;
+  cameraShot?: string;
+  aspectRatio?: "9:16" | "16:9" | "1:1";
   captions: string;
   voice_text_hindi: string;
   speaker: string;
@@ -96,6 +103,80 @@ export interface StoryboardScene {
   visualSource: VisualSourceMode;
   audioSource: AudioSourceMode;
   voiceId?: string;
+  // FR-3.4 per-scene configurable layer toggles & metadata
+  titleEnabled?: boolean;
+  captionEnabled?: boolean;
+  narrationEnabled?: boolean;
+  audioEnabled?: boolean;
+  audioCue?: string;
+  styleOverride?: string;
+  targetApi?: string;
+  characterRefApplied?: boolean;
+}
+
+export interface ExecutionScenePayload {
+  scene_id: number;
+  time_range: string;
+  camera_shot: string;
+  scene_type: "image" | "video";
+  target_api: string;
+  aspect_ratio: "9:16" | "16:9" | "1:1";
+  duration_sec: number;
+  visual_prompt: string;
+  character_ref_applied: boolean;
+  reference_file: string | null;
+  reference_source: "override" | "primary" | "none";
+  title: string | null;
+  caption: string | null;
+  narration_script: string | null;
+  audio_cue: string | null;
+  custom_upload_ref: {
+    visual: string | null;
+    audio: string | null;
+  };
+  layers: {
+    title_enabled: boolean;
+    caption_enabled: boolean;
+    narration_enabled: boolean;
+    audio_enabled: boolean;
+  };
+}
+
+export interface ExecutionManifest {
+  version: "1.0";
+  folder: string;
+  generated_at: string;
+  global: {
+    aspect_ratio: "9:16" | "16:9" | "1:1";
+    total_duration_sec: number;
+    scene_count: number;
+    primary_reference: string | null;
+    character_lock: string;
+    format_and_style: string;
+    lighting_progression: string;
+    music_source: MusicSourceMode;
+    active_constraints: {
+      max_clip_duration_sec: number;
+      supported_aspect_ratios: Array<"9:16" | "16:9" | "1:1">;
+      ref_locked_image_available: boolean;
+      ref_locked_video_available: boolean;
+    };
+  };
+  scenes: ExecutionScenePayload[];
+}
+
+export interface MasterPlanData {
+  formatAndStyle: string;
+  characterLockDetected: string;
+  conflictsFound: string[];
+  conflictResolution: "reference" | "text" | "custom";
+  lightingProgression: string;
+  animationCues: string;
+  unifiedMasterPrompt: string;
+  totalDurationSec: number;
+  sceneCount: number;
+  analyzedRefFile?: string;
+  generatedAt: string;
 }
 
 export interface ProjectMetadata {
@@ -116,6 +197,8 @@ export interface PipelineSceneState {
   visualStatus: "idle" | "done" | "error";
   clipFile?: string;
   visualError?: string;
+  overrideRefFile?: string;
+  overrideRefKind?: "image" | "video";
   updatedAt: string;
 }
 
@@ -157,6 +240,7 @@ export interface SceneManifest {
   voiceTextHindi: string;
   clipFile: string | null;
   clipUrl: string | null;
+  clipKind?: "video" | "image";
   clipDurationSec: number;
   voiceFile: string | null;
   voiceUrl: string | null;
@@ -236,6 +320,7 @@ export interface VideoProjectManifest {
     captions: string;
     voiceTextHindi: string;
     clipFile: string | null;
+    clipKind?: "video" | "image";
     voiceFile: string | null;
     status: "ready" | "missing_clip";
     durationSec: number | null;

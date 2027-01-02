@@ -13,6 +13,8 @@
 .env
 .secrets.json
 config/.secrets.json
+config/.master.key
+.master.key
 config/app-settings.json
 
 # local user projects, uploaded media, personal assets, consent logs, and rendered videos
@@ -41,3 +43,16 @@ config/app-settings.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# YouTube automation credentials, media & exported channel stats
+/credentials/
+credentials/
+client_secret*.json
+token.json
+/raw_clips/
+/videos/
+/audio/
+/data/*.csv
+/data/*.json
+__pycache__/
+*.pyc

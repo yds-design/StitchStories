@@ -3,6 +3,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import { resolveProjectFolder } from "./project";
 import type {
+  MasterPlanData,
   PipelineStateFile,
   ProjectMetadata,
   ProjectPipelineConfig,
@@ -12,6 +13,7 @@ import type {
 const CONFIG_FILE = "project-config.json";
 const SCENES_FILE = "scenes.json";
 const METADATA_FILE = "metadata.json";
+const MASTER_PLAN_FILE = "master-plan.json";
 const PIPELINE_STATE_FILE = ".pipeline-state.json";
 
 export function defaultProjectConfig(folder: string): ProjectPipelineConfig {
@@ -136,6 +138,29 @@ export async function saveProjectMetadata(
   await fsp.writeFile(
     /*turbopackIgnore: true*/ path.join(dir, METADATA_FILE),
     JSON.stringify(metadata, null, 2),
+    "utf-8"
+  );
+}
+
+export async function readMasterPlan(folder: string): Promise<MasterPlanData | null> {
+  const fp = path.join(resolveProjectFolder(folder), MASTER_PLAN_FILE);
+  try {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ fp)) return null;
+    return JSON.parse(await fsp.readFile(/*turbopackIgnore: true*/ fp, "utf-8")) as MasterPlanData;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveMasterPlan(
+  folder: string,
+  plan: MasterPlanData
+): Promise<void> {
+  const dir = resolveProjectFolder(folder);
+  await fsp.mkdir(/*turbopackIgnore: true*/ dir, { recursive: true });
+  await fsp.writeFile(
+    /*turbopackIgnore: true*/ path.join(dir, MASTER_PLAN_FILE),
+    JSON.stringify(plan, null, 2),
     "utf-8"
   );
 }

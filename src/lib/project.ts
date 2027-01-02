@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import { readAppSettings } from "./appSettings";
 import { parseCaptionsCsv } from "./csv";
 import { readDesignMd } from "./designMd";
+import { readStoryboardScenes } from "./projectConfig";
 import { readOrInitStyleLibrary } from "./styleLibrary";
 import {
   CAPTION_STYLE,
@@ -42,6 +43,8 @@ import type {
 const execFileAsync = promisify(execFile);
 
 const VIDEO_EXTS = [".mp4", ".mov", ".webm", ".mkv", ".m4v"];
+const IMAGE_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
+const VISUAL_EXTS = [...VIDEO_EXTS, ...IMAGE_EXTS];
 const AUDIO_EXTS = [".m4a", ".mp3", ".wav", ".aac", ".ogg", ".flac"];
 
 export function clampFontScale(val: number | undefined, fallback = 1): number {
@@ -337,6 +340,10 @@ export async function buildProjectManifest(
 
   const csvContent = await fsp.readFile(csvPath, "utf-8");
   const rawCsvRows = parseCaptionsCsv(csvContent);
+  const storyboardScenes = await readStoryboardScenes(folder).catch(() => []);
+  const storyboardDurationMap = new Map<number, number>(
+    storyboardScenes.map((s) => [s.scene, s.durationSec])
+  );
 
   // Respect user-selected subset and custom sequence order when provided
   let csvRows = rawCsvRows;
@@ -373,7 +380,7 @@ export async function buildProjectManifest(
   for (let i = 0; i < csvRows.length; i++) {
     const row = csvRows[i];
     const pad = String(row.scene).padStart(2, "0");
-    const clipFile = findByStem(filesInFolder, `clip${pad}`, VIDEO_EXTS);
+    const clipFile = findByStem(filesInFolder, `clip${pad}`, VISUAL_EXTS);
     const voiceFile = findByStem(filesInFolder, `voice${pad}`, AUDIO_EXTS);
 
     if (!clipFile) {
@@ -397,7 +404,10 @@ export async function buildProjectManifest(
 
     const sceneWarnings: string[] = [];
     const clipPath = path.join(folderPath, clipFile);
-    const clipDurationSec = await probeDurationSeconds(clipPath);
+    const clipExt = path.extname(clipFile).toLowerCase();
+    const clipKind: "video" | "image" = IMAGE_EXTS.includes(clipExt)
+      ? "image"
+      : "video";
 
     let voiceDurationSec: number | null = null;
     if (voiceFile) {
@@ -405,6 +415,12 @@ export async function buildProjectManifest(
     } else {
       sceneWarnings.push(`No voice${pad}.* file found — scene will be silent.`);
     }
+
+    const fallbackImageDur = storyboardDurationMap.get(row.scene) ?? 8;
+    const clipDurationSec =
+      clipKind === "image"
+        ? Math.max(3, fallbackImageDur)
+        : await probeDurationSeconds(clipPath);
 
     const origDurationSec = Math.max(
       clipDurationSec,
@@ -456,6 +472,7 @@ export async function buildProjectManifest(
       voiceTextHindi: row.voiceTextHindi,
       clipFile,
       clipUrl: buildMediaUrl(clipFile),
+      clipKind,
       clipDurationSec,
       voiceFile,
       voiceUrl: voiceFile ? buildMediaUrl(voiceFile) : null,
@@ -477,6 +494,7 @@ export async function buildProjectManifest(
       captions: row.captions,
       voiceTextHindi: row.voiceTextHindi,
       clipFile,
+      clipKind,
       voiceFile,
       status: "ready",
       durationSec,

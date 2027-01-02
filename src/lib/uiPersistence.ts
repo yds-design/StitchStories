@@ -37,7 +37,7 @@ export interface PersistedStudioState {
 export interface PersistedCreateState {
   folder: string;
   mode: "paste_script" | "ai_prompt";
-  provider: "gemini" | "groq" | "openai" | "anthropic";
+  provider: string;
   nichePreset: string;
   languageMode: "en" | "hi" | "hinglish" | "auto_mix";
   sceneCount: number;
